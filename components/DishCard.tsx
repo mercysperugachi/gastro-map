@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View, Text } from 'react-native';
+import { Image } from 'expo-image';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useSharedValue, useAnimatedStyle, withSpring, runOnJS, FadeInDown, FadeOutLeft } from 'react-native-reanimated';
 import { Dish } from '../types/types';
@@ -43,7 +44,12 @@ export default function DishCard({ dish, onDelete }: { dish: Dish, onDelete: (id
         <Animated.View style={rStyle} className="bg-white p-4 rounded-xl shadow border border-gray-200">
           <Text className="font-bold text-xl text-[#006491] mb-2">{dish.name}</Text>
           {dish.photo_uri && (
-            <Image source={{ uri: dish.photo_uri }} className="w-full h-40 rounded-lg mb-2" />
+            <Image 
+              source={{ uri: dish.photo_uri }} 
+              style={{ width: '100%', height: 160, borderRadius: 8, marginBottom: 8 }}
+              contentFit="cover"
+              transition={300}
+            />
           )}
           <Text className="text-gray-500 font-bold">📍 {dish.city}, {dish.country}</Text>
         </Animated.View>

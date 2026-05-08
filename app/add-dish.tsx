@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Image, Alert, ActivityIndicator, ScrollView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator, ScrollView } from 'react-native';
+import { Image } from 'expo-image';
 import { useForm, Controller } from 'react-hook-form';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
@@ -130,8 +131,14 @@ export default function AddDishScreen() {
       </View>
 
       {/* Preview de la foto */}
+      {/* Preview de la foto con ESTILOS EN LÍNEA para asegurar que se vea */}
       {photoUri && (
-        <Image source={{ uri: photoUri }} className="w-full h-64 rounded-xl mb-6" resizeMode="cover" />
+        <Image 
+          source={{ uri: photoUri }} 
+          style={{ width: '100%', height: 256, borderRadius: 12, marginBottom: 24 }}
+          contentFit="cover" 
+          transition={500}
+        />
       )}
 
       {/* Botón de Submit Animado (Rojo Dominos) */}
