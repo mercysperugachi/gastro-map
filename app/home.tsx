@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import DishCard from '../components/DishCard';
 import { Dish } from '../types/types';
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -47,7 +48,7 @@ export default function HomeScreen() {
         className="bg-[#006491] py-4 rounded-xl mb-6"
         onPress={() => router.push('/add-dish')}
       >
-        <Text className="text-white text-center font-bold text-lg">+ NUEVO PLATO</Text>
+        <Text className="text-white text-center font-bold text-lg"><AntDesign name="plus" size={24} color="red" /> NUEVO PLATO</Text>
       </TouchableOpacity>
 
       {/* Manejo automático del estado de carga gracias a TanStack */}

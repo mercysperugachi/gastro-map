@@ -1,9 +1,11 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text,TouchableOpacity,Alert } from 'react-native';
 import { Image } from 'expo-image';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useSharedValue, useAnimatedStyle, withSpring, runOnJS, FadeInDown, FadeOutLeft } from 'react-native-reanimated';
 import { Dish } from '../types/types';
+import { useRouter } from 'expo-router';
+import Entypo from '@expo/vector-icons/Entypo';
 
 export default function DishCard({ dish, onDelete }: { dish: Dish, onDelete: (id: string) => void }) {
   const translateX = useSharedValue(0);
@@ -31,8 +33,11 @@ export default function DishCard({ dish, onDelete }: { dish: Dish, onDelete: (id
     transform: [{ translateX: translateX.value }]
   }));
 
+  // iniciar enrutador
+  const router = useRouter();
+
   return (
-    // Animaciones de entrada y salida obligatorias de la rúbrica
+    // Animaciones de entrada y salida 
     <Animated.View entering={FadeInDown} exiting={FadeOutLeft} className="mb-4 relative">
       
       {/* Fondo rojo que se ve al deslizar */}
@@ -51,7 +56,21 @@ export default function DishCard({ dish, onDelete }: { dish: Dish, onDelete: (id
               transition={300}
             />
           )}
-          <Text className="text-gray-500 font-bold">📍 {dish.city}, {dish.country}</Text>
+          <Text className="text-gray-500 font-bold"><Entypo name="location" size={24} color="red" /> {dish.city}, {dish.country}</Text>
+          <TouchableOpacity 
+            className="bg-[#006491] py-3 mt-4 rounded-xl flex-row justify-center items-center"
+            onPress={() => {
+            // 1. Validamos que el plato realmente tenga coordenadas guardadas
+              if (dish.latitude !== null && dish.longitude !== null) {
+            // 2. Usamos "as any" al final para satisfacer el tipado estricto de Expo Router
+               router.push(`/dish-map?name=${encodeURIComponent(dish.name)}&lat=${dish.latitude}&lng=${dish.longitude}` as any);
+              } else {
+                Alert.alert("Ubicación no disponible", "Este plato no tiene coordenadas registradas.");
+            }
+            }}
+          >
+            <Text className="text-white text-center font-bold">Ver ubicación</Text>
+          </TouchableOpacity>
         </Animated.View>
       </GestureDetector>
       

@@ -22,7 +22,8 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "package": "com.mercyperugachi.gastromap"
     },
     "web": {
       "output": "static",
@@ -63,8 +64,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "bb3365e4-d320-47f0-a6e7-934a6b10859b"
+        "projectId": "721be17c-499f-4ceb-a3d8-a0b7d1f0d284"
       }
-    }
+    },
+    "owner": "mercyperugachi"
   }
 }
